@@ -1,19 +1,106 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Central de Utilidades</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Central de Utilidades - Jefferson</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header>
-    <h1>Central de Utilidades</h1>
-    <p>Ferramentas práticas para o dia a dia.</p>
+  <header class="topo" id="inicio">
+    <div class="topo-interno">
+      <div class="espaco-topo" aria-hidden="true"></div>
+
+      <div class="marca">
+        <div class="logo-circulo" aria-hidden="true">
+          <svg class="logo-svg" viewBox="0 0 64 64" width="46" height="46">
+            <circle cx="32" cy="32" r="29" fill="#d8dce3" stroke="#181a1f" stroke-width="2.5" />
+            <polygon points="15,44 26,14 35,39" fill="#e5e72a" stroke="#181a1f" stroke-width="2.5" stroke-linejoin="round" />
+            <rect x="37" y="19" width="5" height="9" rx="1" fill="#181a1f" transform="rotate(-12 37 19)" />
+            <rect x="43" y="22" width="5" height="9" rx="1" fill="#181a1f" transform="rotate(-12 43 22)" />
+            <rect x="49" y="25" width="5" height="9" rx="1" fill="#181a1f" transform="rotate(-12 49 25)" />
+          </svg>
+        </div>
+        <div class="titulos-marca">
+          <h1>CENTRAL DE UTILIDADES</h1>
+          <p>Ferramentas práticas para o dia a dia</p>
+        </div>
+      </div>
+
+      <nav class="nav-direita" aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#ferramentas">Ferramentas</a>
+        <a href="#sobre">Sobre</a>
+      </nav>
+    </div>
   </header>
-  <main>
-    <button id="btnIniciar">Abrir Ferramentas</button>
+
+  <main class="conteudo" id="ferramentas">
+    <h2 class="titulo-secao">Nossas Ferramentas</h2>
+
+    <section class="grade-ferramentas" aria-label="Ferramentas disponíveis">
+      <article class="cartao cartao-dourado">
+        <div class="topo-cartao">
+          <span class="icone-ferramenta" aria-hidden="true">R$</span>
+          <h3>Calculadora de descontos</h3>
+        </div>
+        <p>Calcule o valor do desconto e quanto você economiza na compra.</p>
+        <button type="button" class="botao botao-dourado" onclick="calcularDesconto()">
+          ACESSAR CALCULADORA
+        </button>
+      </article>
+
+      <article class="cartao cartao-prata">
+        <div class="topo-cartao">
+          <span class="icone-ferramenta" aria-hidden="true">+-</span>
+          <h3>Calculadora de parcelas</h3>
+        </div>
+        <p>Veja o valor de cada parcela dividindo o total sem complicação.</p>
+        <button type="button" class="botao botao-prata" onclick="calcularParcelas()">
+          ACESSAR CALCULADORA
+        </button>
+      </article>
+
+      <article class="cartao cartao-prata">
+        <div class="topo-cartao">
+          <span class="icone-ferramenta" aria-hidden="true">📈</span>
+          <h3>Simulador de investimentos</h3>
+        </div>
+        <p>Simule aportes mensais, taxa e prazo para estimar o saldo final.</p>
+        <button type="button" class="botao botao-prata" onclick="simularInvestimento()">
+          ACESSAR SIMULADOR
+        </button>
+      </article>
+
+      <article class="cartao cartao-dourado">
+        <div class="topo-cartao">
+          <span class="icone-ferramenta" aria-hidden="true">👥</span>
+          <h3>Divisor de despesas</h3>
+        </div>
+        <p>Some várias despesas e divida o valor total entre as pessoas.</p>
+        <button type="button" class="botao botao-dourado" onclick="dividirDespesas()">
+          ACESSAR DIVISOR
+        </button>
+      </article>
+    </section>
   </main>
+
+  <footer class="rodape" id="sobre">
+    <div class="rodape-interno">
+      <div class="rodape-esquerda">
+        <span>Desenvolvido por Jefferson</span>
+      </div>
+
+      <div class="rodape-centro">
+        <strong>CENTRAL DE UTILIDADES &copy; 2026</strong>
+      </div>
+
+      <div class="rodape-direita">
+        <span>Todos os Direitos Reservados</span>
+      </div>
+    </div>
+  </footer>
+
   <script src="script.js"></script>
 </body>
 </html>
