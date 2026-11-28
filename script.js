@@ -103,37 +103,51 @@ function simularInvestimento() {
   );
 }
 
-function dividirDespesas() {
-  let totalDespesas = 0;
-  let qtdDespesas = 0;
+function calcularTotalDespesas(listaDespesas) {
+  let total = 0;
+  for (let i = 0; i < listaDespesas.length; i++) {
+    total += listaDespesas[i].valor;
+  }
+  return total;
+}
 
-  while (true) {
-    const entrada = prompt(
+function formatarDetalhamentoDespesas(listaDespesas) {
+  let detalhamento = "";
+  for (let i = 0; i < listaDespesas.length; i++) {
+    detalhamento += `- ${listaDespesas[i].descricao}: R$ ${listaDespesas[i].valor.toFixed(2)}\n`;
+  }
+  return detalhamento;
+}
+
+function dividirDespesas() {
+  const despesas = [];
+  let continuar = true;
+
+  do {
+    const entradaDescricao = prompt(
       `Divisor de despesas\n` +
-      `Despesa #${qtdDespesas + 1} (digite 0 para encerrar):`
+      `Despesa #${despesas.length + 1} - Informe a descrição (ou deixe vazio/Cancele para encerrar):`
     );
 
-    if (entrada === null) {
-      return;
+    if (entradaDescricao === null || entradaDescricao.trim() === "") {
+      continuar = false;
+    } else {
+      const descricaoLimpa = entradaDescricao.trim();
+      const valor = lerNumero(`Divisor de despesas\nInforme o valor de "${descricaoLimpa}":`);
+
+      if (valor === null) {
+        continuar = false;
+      } else {
+        despesas.push({
+          descricao: descricaoLimpa,
+          valor: valor
+        });
+        continuar = confirm("Deseja adicionar outra despesa?");
+      }
     }
+  } while (continuar);
 
-    const normalizado = entrada.trim().replace(",", ".");
-    const valor = Number(normalizado);
-
-    if (normalizado === "" || Number.isNaN(valor) || !Number.isFinite(valor) || valor < 0) {
-      alert("Digite um valor válido igual ou maior que zero.");
-      continue;
-    }
-
-    if (valor === 0) {
-      break;
-    }
-
-    totalDespesas += valor;
-    qtdDespesas++;
-  }
-
-  if (qtdDespesas === 0) {
+  if (despesas.length === 0) {
     alert("Nenhuma despesa foi informada.");
     return;
   }
@@ -141,16 +155,19 @@ function dividirDespesas() {
   const pessoas = lerNumero("Divisor de despesas\nInforme a quantidade de pessoas:");
   if (pessoas === null) return;
 
-  if (!Number.isInteger(pessoas)) {
-    alert("A quantidade de pessoas deve ser um número inteiro.");
+  if (!Number.isInteger(pessoas) || pessoas <= 0) {
+    alert("A quantidade de pessoas deve ser um número inteiro maior que zero.");
     return;
   }
 
+  const totalDespesas = calcularTotalDespesas(despesas);
   const valorPorPessoa = totalDespesas / pessoas;
+  const detalhamento = formatarDetalhamentoDespesas(despesas);
 
   alert(
     "Divisor de despesas\n" +
-    `Total de despesas (${qtdDespesas} itens): R$ ${totalDespesas.toFixed(2)}\n` +
+    detalhamento +
+    `\nTotal de despesas (${despesas.length} itens): R$ ${totalDespesas.toFixed(2)}\n` +
     `Pessoas: ${pessoas}\n` +
     `Valor por pessoa: R$ ${valorPorPessoa.toFixed(2)}`
   );
