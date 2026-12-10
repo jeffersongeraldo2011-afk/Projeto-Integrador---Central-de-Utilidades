@@ -45,7 +45,7 @@
           <h3>Calculadora de descontos</h3>
         </div>
         <p>Calcule o valor do desconto e quanto você economiza na compra.</p>
-        <button type="button" class="botao botao-dourado" onclick="calcularDesconto()">
+        <button type="button" class="botao botao-dourado" data-ferramenta="desconto">
           ACESSAR CALCULADORA
         </button>
       </article>
@@ -56,7 +56,7 @@
           <h3>Calculadora de parcelas</h3>
         </div>
         <p>Veja o valor de cada parcela dividindo o total sem complicação.</p>
-        <button type="button" class="botao botao-prata" onclick="calcularParcelas()">
+        <button type="button" class="botao botao-prata" data-ferramenta="parcelas">
           ACESSAR CALCULADORA
         </button>
       </article>
@@ -67,7 +67,7 @@
           <h3>Simulador de investimentos</h3>
         </div>
         <p>Simule aportes mensais, taxa e prazo para estimar o saldo final.</p>
-        <button type="button" class="botao botao-prata" onclick="simularInvestimento()">
+        <button type="button" class="botao botao-prata" data-ferramenta="investimento">
           ACESSAR SIMULADOR
         </button>
       </article>
@@ -78,10 +78,192 @@
           <h3>Divisor de despesas</h3>
         </div>
         <p>Some várias despesas e divida o valor total entre as pessoas.</p>
-        <button type="button" class="botao botao-dourado" onclick="dividirDespesas()">
+        <button type="button" class="botao botao-dourado" data-ferramenta="despesas">
           ACESSAR DIVISOR
         </button>
       </article>
+    </section>
+
+    <section class="area-ferramenta" id="painel-ferramentas" aria-live="polite" hidden>
+      <div class="barra-painel">
+        <button type="button" class="botao-voltar" id="btn-fechar-painel">← Fechar ferramenta</button>
+      </div>
+
+      <!-- 1. Calculadora de descontos -->
+      <div class="painel-ferramenta cartao-dourado" id="ferramenta-desconto" hidden>
+        <div class="cabecalho-painel">
+          <span class="icone-ferramenta" aria-hidden="true">R$</span>
+          <div>
+            <h3>Calculadora de descontos</h3>
+            <p>Informe o preço original e o percentual para ver a economia e o valor final.</p>
+          </div>
+        </div>
+
+        <div class="grade-painel">
+          <form id="form-desconto" class="formulario-ferramenta" novalidate>
+            <div class="campo">
+              <label for="preco-original">Preço original (R$)</label>
+              <input type="text" id="preco-original" placeholder="Ex.: 200,00" inputmode="decimal" />
+            </div>
+
+            <div class="campo">
+              <label for="percentual-desconto">Percentual de desconto (%)</label>
+              <input type="text" id="percentual-desconto" placeholder="Ex.: 15" inputmode="decimal" />
+            </div>
+
+            <p class="mensagem-erro" id="erro-desconto" role="alert"></p>
+
+            <div class="acoes-form">
+              <button type="submit" class="botao botao-dourado">Calcular Desconto</button>
+              <button type="button" class="botao-limpar" id="limpar-desconto">Limpar</button>
+            </div>
+          </form>
+
+          <div class="caixa-resultado" id="resultado-desconto">
+            <h4>Resultado</h4>
+            <p class="placeholder-resultado">Preencha os campos e clique em Calcular Desconto.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Calculadora de parcelas -->
+      <div class="painel-ferramenta cartao-prata" id="ferramenta-parcelas" hidden>
+        <div class="cabecalho-painel">
+          <span class="icone-ferramenta" aria-hidden="true">+-</span>
+          <div>
+            <h3>Calculadora de parcelas</h3>
+            <p>Calcule o valor de cada parcela sem juros.</p>
+          </div>
+        </div>
+
+        <div class="grade-painel">
+          <form id="form-parcelas" class="formulario-ferramenta" novalidate>
+            <div class="campo">
+              <label for="valor-total-compra">Valor total da compra (R$)</label>
+              <input type="text" id="valor-total-compra" placeholder="Ex.: 1200,00" inputmode="decimal" />
+            </div>
+
+            <div class="campo">
+              <label for="quantidade-parcelas">Quantidade de parcelas</label>
+              <input type="number" id="quantidade-parcelas" min="1" step="1" placeholder="Ex.: 6" />
+            </div>
+
+            <p class="mensagem-erro" id="erro-parcelas" role="alert"></p>
+
+            <div class="acoes-form">
+              <button type="submit" class="botao botao-prata">Calcular Parcelas</button>
+              <button type="button" class="botao-limpar" id="limpar-parcelas">Limpar</button>
+            </div>
+          </form>
+
+          <div class="caixa-resultado" id="resultado-parcelas">
+            <h4>Resultado</h4>
+            <p class="placeholder-resultado">Preencha os campos e clique em Calcular Parcelas.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Simulador de investimentos -->
+      <div class="painel-ferramenta cartao-prata" id="ferramenta-investimento" hidden>
+        <div class="cabecalho-painel">
+          <span class="icone-ferramenta" aria-hidden="true">📈</span>
+          <div>
+            <h3>Simulador de investimentos</h3>
+            <p>Aportes mensais realizados ao final de cada mês após o rendimento do período.</p>
+          </div>
+        </div>
+
+        <div class="grade-painel">
+          <form id="form-investimento" class="formulario-ferramenta" novalidate>
+            <div class="grade-campos-2">
+              <div class="campo">
+                <label for="valor-inicial">Valor inicial (R$)</label>
+                <input type="text" id="valor-inicial" placeholder="Ex.: 1000,00" inputmode="decimal" />
+              </div>
+
+              <div class="campo">
+                <label for="aporte-mensal">Aporte mensal (R$)</label>
+                <input type="text" id="aporte-mensal" placeholder="Ex.: 200,00" inputmode="decimal" />
+              </div>
+
+              <div class="campo">
+                <label for="taxa-mensal">Taxa mensal (%)</label>
+                <input type="text" id="taxa-mensal" placeholder="Ex.: 1,00" inputmode="decimal" />
+              </div>
+
+              <div class="campo">
+                <label for="tempo-meses">Período (meses)</label>
+                <input type="number" id="tempo-meses" min="1" step="1" placeholder="Ex.: 12" />
+              </div>
+            </div>
+
+            <p class="mensagem-erro" id="erro-investimento" role="alert"></p>
+
+            <div class="acoes-form">
+              <button type="submit" class="botao botao-prata">Simular Investimento</button>
+              <button type="button" class="botao-limpar" id="limpar-investimento">Limpar</button>
+            </div>
+          </form>
+
+          <div class="caixa-resultado" id="resultado-investimento">
+            <h4>Resultado da Simulação</h4>
+            <p class="placeholder-resultado">Preencha os campos e clique em Simular Investimento.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Divisor de despesas -->
+      <div class="painel-ferramenta cartao-dourado" id="ferramenta-despesas" hidden>
+        <div class="cabecalho-painel">
+          <span class="icone-ferramenta" aria-hidden="true">👥</span>
+          <div>
+            <h3>Divisor de despesas</h3>
+            <p>Adicione ou remova despesas e divida o total automaticamente entre os participantes.</p>
+          </div>
+        </div>
+
+        <div class="grade-painel">
+          <div class="coluna-despesas">
+            <form id="form-adicionar-despesa" class="formulario-ferramenta" novalidate>
+              <div class="grade-campos-2">
+                <div class="campo">
+                  <label for="descricao-despesa">Descrição da despesa</label>
+                  <input type="text" id="descricao-despesa" placeholder="Ex.: Almoço" />
+                </div>
+
+                <div class="campo">
+                  <label for="valor-despesa">Valor (R$)</label>
+                  <input type="text" id="valor-despesa" placeholder="Ex.: 80,00" inputmode="decimal" />
+                </div>
+              </div>
+
+              <p class="mensagem-erro" id="erro-despesa" role="alert"></p>
+
+              <div class="acoes-form">
+                <button type="submit" class="botao botao-dourado">Adicionar Despesa</button>
+                <button type="button" class="botao-limpar" id="limpar-despesas">Limpar Lista</button>
+              </div>
+            </form>
+
+            <div class="lista-despesas-box">
+              <h4>Despesas cadastradas</h4>
+              <ul id="lista-despesas" class="lista-despesas">
+                <li class="item-vazio">Nenhuma despesa cadastrada ainda.</li>
+              </ul>
+            </div>
+
+            <div class="campo campo-pessoas">
+              <label for="quantidade-pessoas">Quantidade de pessoas</label>
+              <input type="number" id="quantidade-pessoas" min="1" step="1" value="1" />
+            </div>
+          </div>
+
+          <div class="caixa-resultado" id="resultado-despesas">
+            <h4>Resumo da Divisão</h4>
+            <p class="placeholder-resultado">Adicione despesas e informe a quantidade de pessoas.</p>
+          </div>
+        </div>
+      </div>
     </section>
   </main>
 

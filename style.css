@@ -169,6 +169,7 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 .cartao h3 {
@@ -210,6 +211,272 @@ body {
   background: linear-gradient(180deg, #ffffff, var(--prata));
   color: var(--grafite);
   border: 2px solid var(--prata-escura);
+}
+
+/* Painéis interativos das ferramentas (Entrega 3) */
+.area-ferramenta {
+  width: 100%;
+  margin-top: 28px;
+}
+
+.barra-painel {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 12px;
+}
+
+.botao-voltar {
+  background-color: var(--branco);
+  color: var(--grafite);
+  border: 2px solid var(--prata);
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.botao-voltar:hover {
+  border-color: var(--ouro);
+  background-color: var(--prata-clara);
+}
+
+.painel-ferramenta {
+  background-color: var(--branco);
+  border-radius: 10px;
+  padding: 24px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  text-align: left;
+}
+
+.cabecalho-painel {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+  border-bottom: 2px solid var(--prata-clara);
+}
+
+.cabecalho-painel h3 {
+  font-size: 1.25rem;
+  color: var(--grafite);
+}
+
+.cabecalho-painel p {
+  font-size: 0.9rem;
+  color: var(--prata-escura);
+  margin-top: 2px;
+}
+
+.grade-painel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(260px, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.formulario-ferramenta {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.grade-campos-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(140px, 1fr));
+  gap: 12px;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.campo label {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--grafite);
+}
+
+.campo input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 2px solid var(--prata);
+  background-color: var(--branco);
+  color: var(--texto);
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease;
+}
+
+.campo input:focus {
+  outline: none;
+  border-color: var(--ouro);
+}
+
+.mensagem-erro {
+  min-height: 20px;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #9b1c1c;
+}
+
+.acoes-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.acoes-form .botao {
+  max-width: none;
+  flex: 1 1 170px;
+}
+
+.botao-limpar {
+  padding: 11px 16px;
+  border-radius: 8px;
+  border: 2px solid var(--prata);
+  background-color: var(--prata-clara);
+  color: var(--grafite);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.botao-limpar:hover {
+  background-color: var(--prata);
+  border-color: var(--prata-escura);
+}
+
+.caixa-resultado {
+  background-color: var(--prata-clara);
+  border: 2px solid var(--prata);
+  border-radius: 10px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.caixa-resultado h4 {
+  font-size: 1.05rem;
+  color: var(--grafite);
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--ouro);
+}
+
+.placeholder-resultado {
+  font-size: 0.9rem;
+  color: var(--prata-escura);
+  line-height: 1.45;
+}
+
+.linha-resultado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.94rem;
+  padding: 4px 0;
+}
+
+.linha-destaque {
+  margin-top: 6px;
+  padding-top: 10px;
+  border-top: 2px solid var(--prata);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--grafite);
+}
+
+.coluna-despesas {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lista-despesas-box {
+  background-color: var(--prata-clara);
+  border: 2px solid var(--prata);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.lista-despesas-box h4 {
+  font-size: 0.95rem;
+  color: var(--grafite);
+  margin-bottom: 10px;
+}
+
+.lista-despesas {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.item-despesa {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  background-color: var(--branco);
+  border: 1px solid var(--prata);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.9rem;
+}
+
+.item-despesa-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.item-despesa-descricao {
+  font-weight: 700;
+  color: var(--grafite);
+}
+
+.item-despesa-valor {
+  font-size: 0.86rem;
+  color: var(--prata-escura);
+}
+
+.botao-remover {
+  background-color: transparent;
+  color: #9b1c1c;
+  border: 1px solid #d69e9e;
+  border-radius: 6px;
+  padding: 5px 10px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.botao-remover:hover {
+  background-color: #fde8e8;
+}
+
+.item-vazio {
+  font-size: 0.88rem;
+  color: var(--prata-escura);
+  text-align: center;
+  padding: 8px;
+}
+
+.campo-pessoas {
+  background-color: var(--prata-clara);
+  border: 2px solid var(--prata);
+  border-radius: 10px;
+  padding: 14px;
 }
 
 .rodape {
@@ -265,6 +532,10 @@ body {
     justify-content: center;
     text-align: center;
   }
+
+  .grade-painel {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 640px) {
@@ -280,7 +551,12 @@ body {
     text-align: center;
   }
 
-  .grade-ferramentas {
+  .grade-ferramentas,
+  .grade-campos-2 {
     grid-template-columns: 1fr;
+  }
+
+  .painel-ferramenta {
+    padding: 18px;
   }
 }
