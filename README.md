@@ -6,7 +6,7 @@ Disciplina de Programação Web I, focado na aplicação de fundamentos de JavaS
  * Implementação da estrutura básica da aplicação e organização inicial dos arquivos no repositório.
  * Aplicação dos primeiros conceitos de lógica e manipulação com JavaScript.
 
- * ## Etapa 2 – Arrays e Objetos ##
+## Etapa 2 – Arrays e Objetos ##
  * Evolução do Divisor de Despesas
  * Manipulação de coleções de objetos
  * Organização e processamento de dados com arrays
